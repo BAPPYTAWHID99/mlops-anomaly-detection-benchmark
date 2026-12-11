@@ -1,0 +1,28 @@
+\begin{table}
+\caption{Predictive quality and deployment resource metrics (mean and standard deviation across categories).}
+\label{tab:quality-deployment}
+\begin{tabular}{lrrrrrrrrrrrrrrrr}
+\toprule
+ & image\_auroc (mean) & image\_auroc (std) & pixel\_auroc (mean) & pixel\_auroc (std) & pro\_auc (mean) & pro\_auc (std) & inference\_latency\_ms\_mean (mean) & inference\_latency\_ms\_mean (std) & inference\_latency\_ms\_p50 (mean) & inference\_latency\_ms\_p50 (std) & inference\_latency\_ms\_p95 (mean) & inference\_latency\_ms\_p95 (std) & baseline\_rss\_mb (mean) & baseline\_rss\_mb (std) & peak\_rss\_mb (mean) & peak\_rss\_mb (std) \\
+dataset &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+\midrule
+mvtec\_ad & 0.8869 & 0.1264 & 0.9562 & 0.0230 & 0.7798 & 0.1480 & 13.2411 & 0.4806 & 12.2379 & 0.5508 & 17.2468 & 0.4748 & 438.7023 & 16.1863 & 454.6378 & 11.0296 \\
+mvtec\_ad2 & 0.5986 & 0.1133 & 0.7429 & 0.1435 & 0.2571 & 0.1384 & 12.4574 & 0.4233 & 11.6843 & 0.3512 & 16.5588 & 0.4135 & 446.5894 & 17.5614 & 457.5229 & 10.8372 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}
+\caption{Calibration stability under the configured image perturbation (absolute score change in percent).}
+\label{tab:calibration-stability}
+\begin{tabular}{lrr}
+\toprule
+ & Mean absolute score change (\%) & Standard deviation (\%) \\
+dataset &  &  \\
+\midrule
+mvtec\_ad & 19.8328 & 13.9385 \\
+mvtec\_ad2 & 391.1882 & 1023.0008 \\
+\bottomrule
+\end{tabular}
+\end{table}
