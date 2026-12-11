@@ -1,0 +1,68 @@
+% Required in the paper preamble:
+% \usepackage{tikz}
+% \usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+%
+% Include this file in the Methodology section with:
+% \input{paper/methodology_figure.tex}
+\begin{tikzpicture}[
+  >=Latex,
+  node distance=1.15cm and 1.35cm,
+  process/.style={
+    draw, rectangle, rounded corners=2pt, fill=white,
+    align=center, minimum height=1.0cm, text width=2.35cm
+  },
+  statistic/.style={
+    draw, rectangle, fill=white, align=center,
+    minimum height=0.72cm, text width=1.75cm
+  },
+  metric/.style={
+    draw, rectangle, rounded corners=2pt, fill=white,
+    align=center, minimum height=0.9cm, text width=2.05cm
+  },
+  data/.style={
+    draw, cylinder, shape border rotate=90, aspect=0.25, fill=white,
+    align=center, minimum height=1.2cm, text width=2.1cm
+  },
+  flow/.style={->, thick}
+]
+  \node[data] (ingestion) {
+    Data ingestion\\
+    MVTec AD / AD 2\\
+    CPU streaming
+  };
+
+  \node[process, right=of ingestion] (features) {
+    Feature extraction\\
+    Frozen ResNet-18\\
+    \textit{No backpropagation; CPU optimized}
+  };
+
+  \node[statistic, right=of features] (mean) {
+    Per-location\\Mean update
+  };
+  \node[statistic, right=0.45cm of mean] (variance) {
+    Per-location\\Variance update
+  };
+  \node[above=0.28cm of mean, xshift=1.1cm, font=\small\bfseries] (stats-title) {
+    Streaming diagonal-Gaussian model
+  };
+
+  \node[metric, right=1.55cm of variance, yshift=1.15cm] (quality) {
+    Standard metrics\\AUROC / PRO
+  };
+  \node[metric, right=1.55cm of variance] (resources) {
+    Deployment resources\\Latency / Memory
+  };
+  \node[metric, right=1.55cm of variance, yshift=-1.15cm] (stability) {
+    Calibration stability\\Brightness / contrast shifts
+  };
+  \coordinate[right=0.65cm of variance] (fork);
+
+  \draw[flow] (ingestion) -- (features);
+  \draw[flow] (features) -- (mean);
+  \draw[flow] (mean) -- (variance);
+  \draw[flow] (variance) -- (fork);
+  \draw[flow] (fork) |- (quality.west);
+  \draw[flow] (fork) -- (resources.west);
+  \draw[flow] (fork) |- (stability.west);
+\end{tikzpicture}
